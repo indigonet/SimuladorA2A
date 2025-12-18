@@ -1,4 +1,4 @@
-// core/models/sale_request.dart
+// core/models/sale_request.dart COMPLETO
 import 'dart:convert';
 
 class SaleRequest {
@@ -36,12 +36,43 @@ class SaleRequest {
     }
   }
 
+  // Método principal: toMap()
+  Map<String, dynamic> toMap() {
+    final map = <String, dynamic>{
+      'Amount': amount,
+      'TicketNumber': ticketNumber,
+      'PrintOnPos': printOnPos,
+      'SaleType': saleType,
+      'EmployeeId': employeeId,
+      'TypeApp': typeApp,
+      'PlaceCardToPayTimeout': placeCardToPayTimeout,
+      'PaymentResultTimeout': paymentResultTimeout,
+    };
+
+    if (restrictedCards != null && restrictedCards!.isNotEmpty) {
+      map['RestrictedCards'] = restrictedCards;
+    } else {
+      map['RestrictedCards'] = [];
+    }
+    
+    if (allowedCards != null && allowedCards!.isNotEmpty) {
+      map['AllowedCards'] = allowedCards;
+    } else {
+      map['AllowedCards'] = [];
+    }
+
+    return map;
+  }
+
+  // Alias para toJson() si lo necesitas
+  Map<String, dynamic> toJson() => toMap();
+
   // Método que genera JSON como Java
   String toJavaStyleJsonString() {
     final buffer = StringBuffer();
     buffer.write('{');
     
-    buffer.write('"Amount":$amount,');
+    buffer.write('"Amount":${amount.toInt()},');
     buffer.write('"TicketNumber":"$ticketNumber",');
     buffer.write('"PrintOnPos":$printOnPos,');
     buffer.write('"SaleType":$saleType,');
@@ -76,24 +107,10 @@ class SaleRequest {
     return buffer.toString();
   }
 
-  Map<String, dynamic> toMap() {
-    return {
-      'Amount': amount,
-      'TicketNumber': ticketNumber,
-      'PrintOnPos': printOnPos,
-      'SaleType': saleType,
-      'EmployeeId': employeeId,
-      'TypeApp': typeApp,
-      'RestrictedCards': restrictedCards ?? [],
-      'AllowedCards': allowedCards ?? [],
-      'PlaceCardToPayTimeout': placeCardToPayTimeout,
-      'PaymentResultTimeout': paymentResultTimeout,
-    };
-  }
-
   // Para debug
-  String toJsonString() {
-    return jsonEncode(toMap());
+  String toFormattedJsonString() {
+    final encoder = JsonEncoder.withIndent('  ');
+    return encoder.convert(toMap());
   }
 
   bool matchesJavaExample() {
@@ -102,5 +119,10 @@ class SaleRequest {
 '''.trim();
     
     return toJavaStyleJsonString() == javaExample;
+  }
+
+  @override
+  String toString() {
+    return 'SaleRequest(${toFormattedJsonString()})';
   }
 }

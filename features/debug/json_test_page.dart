@@ -38,7 +38,9 @@ class _JsonTestPageState extends State<JsonTestPage> {
       allowedCards: ['87654321', '87654322', '87654323'],
     );
 
-    final generated = testRequest.toJsonStringCompact();
+    // CORRECCIÓN: Usar toJson() y luego jsonEncode() en lugar de un método que no existe
+    final jsonMap = testRequest.toJson();
+    final generated = jsonEncode(jsonMap);
     
     setState(() {
       _generatedJson = generated;

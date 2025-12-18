@@ -99,10 +99,6 @@ class SaleService {
       allowedCards: ['87654321', '87654322', '87654323'],
     );
     
-    print('🧪 TEST JSON GENERATION');
-    print('1. Java Style: ${testRequest.toJavaStyleJsonString()}');
-    print('2. Formatted: ${testRequest.toJsonString()}');
-    print('3. Map: ${testRequest.toMap()}');
     
     return testRequest.toJavaStyleJsonString();
   }

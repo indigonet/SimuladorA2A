@@ -1,4 +1,3 @@
-// features/simulator/menu/main_menu_page.dart - SIMPLIFICADO
 import 'package:flutter/material.dart';
 import 'package:simulador_app2app/features/simulator/menu/command_card.dart';
 import '../../../core/constants/transaction_types.dart';
